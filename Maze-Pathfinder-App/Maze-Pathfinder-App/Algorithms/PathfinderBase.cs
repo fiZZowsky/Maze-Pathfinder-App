@@ -5,11 +5,13 @@ public abstract class PathfinderBase : IPathfinder
 {
     protected Vector2i _tmpPoint;
     protected int _steps;
+    protected int _visitedCellsCount;
     private bool _initializedWithStartData;
 
     public bool IsRunning { get; protected set; }
     public bool IsExitFound { get; protected set; }
-    
+    public int Steps => _visitedCellsCount;
+
     protected abstract void AddPoint(Vector2i point);
     protected abstract Vector2i GetNextPoint();
     protected abstract int PointsCount { get; }
@@ -40,6 +42,7 @@ public abstract class PathfinderBase : IPathfinder
             mazeTable[startPoint.Y][startPoint.X].IsVisited = true;
             AddPoint(startPoint);
             _steps = 0;
+            _visitedCellsCount = 0;
             _initializedWithStartData = true;
         }
 
@@ -79,6 +82,9 @@ public abstract class PathfinderBase : IPathfinder
         
         cell.ComesFrom = fromDirection;
         cell.IsChecked = true;
+
+        _visitedCellsCount++;
+
         AddPoint(pos);
     }
     
@@ -106,5 +112,12 @@ public abstract class PathfinderBase : IPathfinder
                 case Direction.Down: _tmpPoint.Y -= 1; break;
             }
         }
+    }
+
+    public void Reset()
+    {
+        _visitedCellsCount = 0;
+        _steps = 0;
+        Stop();
     }
 }

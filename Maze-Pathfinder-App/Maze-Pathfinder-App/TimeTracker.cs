@@ -9,6 +9,7 @@ public class TimeTracker : Drawable
     
     private bool _isSearching;
     private bool _isDrawing;
+    private int _stepsCount;
 
     public TimeTracker(Font font, Vector2f position)
     {
@@ -16,6 +17,7 @@ public class TimeTracker : Drawable
         _drawTime = Time.Zero;
         _isSearching = false;
         _isDrawing = false;
+        _stepsCount = 0;
 
         _displayText = new Text
         {
@@ -29,9 +31,15 @@ public class TimeTracker : Drawable
         UpdateText();
     }
     
-    public void Update(Time deltaTime, bool isSearching, bool isDrawing)
+    public void Update(Time deltaTime, bool isSearching, bool isDrawing, int steps)
     {
         bool needsTextUpdate = false;
+
+        if (_stepsCount != steps)
+        {
+            _stepsCount = steps;
+            needsTextUpdate = true;
+        }
 
         if (isSearching && !_isSearching)
         {
@@ -73,6 +81,7 @@ public class TimeTracker : Drawable
         _drawTime = Time.Zero;
         _isSearching = false;
         _isDrawing = false;
+        _stepsCount = 0;
         UpdateText();
     }
 
@@ -82,7 +91,8 @@ public class TimeTracker : Drawable
         string drawString = _drawTime.AsSeconds().ToString("F2");
 
         _displayText.DisplayedString = $"Czas szukania:  {searchString}s\n" +
-                                       $"Czas rysowania: {drawString}s";
+                                       $"Czas rysowania: {drawString}s\n" +
+                                       $"Liczba kroków:  {_stepsCount}";
     }
 
     public void Draw(RenderTarget target, RenderStates states)

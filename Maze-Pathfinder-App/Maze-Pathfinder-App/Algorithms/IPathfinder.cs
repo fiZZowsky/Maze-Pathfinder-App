@@ -6,6 +6,8 @@ public interface IPathfinder
     void DrawRoad(MazeCell[][] mazeTable, int rows, int columns, Vector2i startPoint);
     void Start();
     void Stop();
+    void Reset();
     bool IsRunning { get; }
     bool IsExitFound { get; }
+    int Steps { get; }
 }

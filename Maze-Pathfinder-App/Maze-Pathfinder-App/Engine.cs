@@ -136,7 +136,7 @@ public class Engine
         bool isSearching = _isAlgorithmRunning && !_currentPathfinder.IsExitFound;
         bool isDrawing = _isAlgorithmRunning && _currentPathfinder.IsExitFound;
         
-        _timeTracker.Update(deltaTime, isSearching, isDrawing);
+        _timeTracker.Update(deltaTime, isSearching, isDrawing, _currentPathfinder.Steps);
 
         UpdatePathfindingAlgorithms();
     }
@@ -180,7 +180,7 @@ public class Engine
     private void HandleRestartButton()
     {
         _timeTracker.Reset();
-        _currentPathfinder.Stop();
+        _currentPathfinder.Reset();
         _isAlgorithmRunning = false;
         CopyMazeTable(_mazeTableCopy, _mazeTable);
     }
@@ -201,11 +201,15 @@ public class Engine
     private void SelectAlgorithm(IPathfinder pathfinder)
     {
         if (_isAlgorithmRunning) return;
+
         if (_currentPathfinder != pathfinder)
         {
             _timeTracker.Reset();
+            _currentPathfinder.Reset();
+            _currentPathfinder = pathfinder;
+            CopyMazeTable(_mazeTableCopy, _mazeTable);
+            _currentPathfinder.Reset();
         }
-        _currentPathfinder = pathfinder;
     }
 
     private void HandleSelectMaze(MazeSize newType, int rows, int columns, int cellSize, string filename)
